@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Жергілікті желі және трафик талдау | NetVision Project</title>
+  <style>
+    :root {
+      --bg: #f5f8ff;
+      --accent: #005eff;
+      --text-dark: #0d1b2a;
+      --text-muted: #3a4b63;
+      --card: #ffffff;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+    /* ===== Header ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 15px 0;
+    }
+    nav a {
+      color: var(--text-dark);
+      font-weight: 600;
+      text-decoration: none;
+      position: relative;
+      transition: 0.3s;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    nav a:hover { color: var(--accent); }
+    nav a:hover::after { width: 100%; }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      text-align: center;
+      padding: 140px 20px 100px;
+      background: linear-gradient(135deg, #005eff 0%, #009dff 100%);
+      color: #fff;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+      animation: fadeIn 1.2s ease-out;
+    }
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #e0ecff;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ===== Section ===== */
+    .section {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 25px;
+      display: grid;
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+      transition: 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0,94,255,0.2);
+    }
+    .card h2 {
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+    .card p, .card li {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+    ul { margin-left: 20px; }
+    .code {
+      background: #eef4ff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      font-family: monospace;
+      color: #003c91;
+    }
+    .icon {
+      font-size: 40px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      box-shadow: 0 0 25px rgba(0,94,255,0.15);
+      transition: 0.5s ease;
+    }
+    img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 40px rgba(0,94,255,0.3);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      font-size: 15px;
+      color: var(--text-muted);
+      background: #f0f4ff;
+      margin-top: 80px;
+    }
+
+    /* ===== Scroll Animations ===== */
+    .hidden { opacity: 0; transform: translateY(40px); transition: all 0.9s ease; }
+    .show { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#setup">Желі орнату</a>
+      <a href="#ip">IP адрестеу</a>
+      <a href="#sniffer">Сниффер</a>
+      <a href="#analysis">Трафик</a>
+      <a href="#security">Қауіпсіздік</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Жергілікті желі және трафик талдау</h1>
+    <p>NetVision — бұл заманауи желілерді құру, IP адрестеу және трафикті талдау негіздерін үйрететін жобалық платформа.</p>
+  </section>
+
+  <div class="section">
+    <div class="card hidden" id="setup">
+      <div class="icon">💻</div>
+      <h2>1. Жергілікті желіні орнату</h2>
+      <p>LAN (Local Area Network) — құрылғыларды бір ортада біріктіретін жүйе. Ол маршрутизатор, коммутатор және соңғы құрылғылардан тұрады.</p>
+      <ul>
+        <li>Топологияны алдын ала жобалау (жұлдыз, ағаш, сақина);</li>
+        <li>Кабельдік инфрақұрылымның қауіпсіздігі;</li>
+        <li>DHCP және NAT параметрлерін орнату.</li>
+      </ul>
+      <img src="https://cdn.vectorstock.com/i/preview-1x/17/28/local-area-network-lan-diagram-vector-51728726.jpg" alt="LAN схемасы">
+    </div>
+
+    <div class="card hidden" id="ip">
+      <div class="icon">🌐</div>
+      <h2>2. IP-адрестеу</h2>
+      <p>IP — құрылғының желідегі жеке мекенжайы. IPv4 форматы: <code>192.168.1.10</code>. Маска желі мен хостты ажыратады.</p>
+      <div class="code">
+Хост: 192.168.1.10
+Маска: 255.255.255.0 (/24)
+Шлюз: 192.168.1.1
+DNS: 8.8.8.8
+      </div>
+      <img src="https://images.unsplash.com/photo-1581092580498-1c4a1c0b1a7b?auto=format&fit=crop&w=900&q=60" alt="IP адрестеу мысалы">
+    </div>
+
+    <div class="card hidden" id="sniffer">
+      <div class="icon">🛰️</div>
+      <h2>3. Снифферлер</h2>
+      <p>Сниффер — желідегі пакеттерді ұстап, талдайтын құрал. Ең танымал бағдарлама — <strong>Wireshark</strong>.</p>
+      <ul>
+        <li>Трафикті сүзу және протокол бойынша талдау;</li>
+        <li>Желілік белсенділікті көру;</li>
+        <li>Қауіпсіздік аудитінде пайдалану.</li>
+      </ul>
+      <img src="https://networkproguide.com/wp-content/uploads/2018/03/wireshark-main.png" alt="Wireshark интерфейсі">
+    </div>
+
+    <div class="card hidden" id="analysis">
+      <div class="icon">📊</div>
+      <h2>4. Трафикті талдау</h2>
+      <p>Wireshark сүзгілері арқылы нақты IP немесе протокол бойынша трафикті бөлуге болады:</p>
+      <div class="code">
+ip.src == 192.168.1.10
+http && ip.addr == 192.168.1.10
+      </div>
+      <p>Бұл әдіс желі өнімділігін арттыруға және күдікті белсенділікті анықтауға көмектеседі.</p>
+    </div>
+
+    <div class="card hidden" id="security">
+      <div class="icon">🔒</div>
+      <h2>5. Қауіпсіздік</h2>
+      <ul>
+        <li>Снифферлерді тек рұқсат етілген ортада пайдаланыңыз;</li>
+        <li>Құпия деректерді шифрлаңыз (TLS);</li>
+        <li>VLAN және брандмауэр пайдаланыңыз;</li>
+        <li>Желі журналдарын үнемі тексеріп отырыңыз.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 | NetVision Project — желілік архитектура мен трафик талдауы.
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    });
+    document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
